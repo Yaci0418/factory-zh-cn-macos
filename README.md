@@ -1,16 +1,20 @@
 # Factory Desktop 简体中文补丁 · macOS
 
-**v1.0.1 修正版**。原适配目标为 Factory Desktop 1.2.0；本次在 **1.3.0 / Apple Silicon（arm64）** 的独立副本上完成安装、重复安装、恢复及实际签名校验。Intel Mac 尚未验证。
+**v1.1.0-macos** 适配 **Factory Desktop 1.17.1 / Apple Silicon（arm64）**。Intel Mac 尚未验证。
+
+## 一、下载哪个文件
+
+发布文件为 `Factory-zh-CN-1.17.1-mac-arm64.zip`。从 [v1.1.0-macos 发布页](https://github.com/Yaci0418/factory-zh-cn-macos/releases/tag/v1.1.0-macos) 下载，或[直接下载 ZIP](https://github.com/Yaci0418/factory-zh-cn-macos/releases/download/v1.1.0-macos/Factory-zh-CN-1.17.1-mac-arm64.zip)。
+
+ZIP 的 SHA-256 校验值为 `1f9a724677a553281b010e547d9485dbb8053c6abf22cc42662c2e6c99fafb36`。
+
+解压后打开 `Factory-zh-CN-1.17.1-mac-arm64` 文件夹，按发布页的步骤安装。安装完成后，从访达打开 `~/Applications/Factory 中文版.app`。
+
+下方的安装、恢复和风险说明适用于仓库源码包中的脚本。不要只把 `.command` 文件移出去，`dist`、`src`、`translations` 等目录需要保持原样。
 
 这是修改本机 Factory.app 的汉化工具，**不是可导入的插件**。包内已包含构建文件，普通用户无需安装 npm 依赖。
 
 > 安装会替换官方代码签名为 ad-hoc 签名。已完成独立应用副本上的安装、恢复和实际签名校验；完整界面端到端验证范围见 CHANGELOG.md。请先保存工作并阅读下方风险。
-
-## 一、下载哪个文件
-
-本修正版交付文件为 `factory-zh-cn-macos-v1.0.1.zip`，附带 `SHA256SUMS.txt`。从 [v1.0.1 发布页](https://github.com/Yaci0418/factory-zh-cn-macos/releases/tag/v1.0.1-macos) 下载；[直接下载 ZIP](https://github.com/Yaci0418/factory-zh-cn-macos/releases/download/v1.0.1-macos/factory-zh-cn-macos-v1.0.1.zip)。
-
-解压后打开 `factory-zh-cn-macos-v1.0.1` 文件夹。不要只把 `.command` 文件移出去，`dist`、`src`、`translations` 等目录需要保持原样。
 
 ## 二、安装前准备
 
@@ -33,7 +37,7 @@
 
 1. 打开 macOS「终端」。
 2. 输入 `cd `，注意末尾有一个空格。
-3. 把解压后的 `factory-zh-cn-macos-v1.0.1` 文件夹拖进终端，再按回车。
+3. 把包含 `dist/patcher.cjs` 的解压文件夹拖进终端，再按回车。
 4. 输入下面的命令：
 
 ```bash
@@ -109,14 +113,9 @@ node dist/patcher.cjs restore --lang zh --yes --no-launch
 
 ## 八、验证范围
 
-针对本机 Factory Desktop 1.3.0 独立副本：
+根据发布说明，Factory Desktop 1.17.1 的补丁已在 macOS 27.0.1 实机验证安装、签名校验、启动及中文主界面。
 
-- 首次安装、重复安装、恢复英文：通过。
-- 安装和恢复后的实际 `codesign --verify --deep --strict`：通过。
-- 恢复后的完整 ASAR SHA-256 与原版备份一致。
-- 原有测试及故障回归测试：18 项通过，同时覆盖源码与构建产物。
-- 翻译资源覆盖率：15,455 / 15,948，约 96.91%。
-- 真实启动、中英文切换、设置与外观页面、原生菜单、恢复后英文主界面：通过；完整范围及限制见 CHANGELOG.md。
+- 翻译资源覆盖率：18,806 / 20,189，约 93.1%。
 
 ZIP 不包含 `.git`，因此不包含提交作者姓名和邮箱。但是，仓库已有公开提交中的身份信息不会因下载包发布而自动消失。
 
